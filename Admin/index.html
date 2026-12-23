@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل ادمین — تحلیل‌گر هوشمند و جامع کسب‌وکار</title><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>window.APP_MODE="admin"</script></head><body>
+<header><h1> <span id="hn">تحلیل مالی کسب‌وکار</span> <small> </small></h1><div id="hi" style="margin:4px 0;font-size:13px"></div><small id="ul"></small><div class="bar"><button class="btn" id="pf">📁 انتخاب پوشه ذخیره</button><button class="btn" id="th">🌓 خودکار</button><button class="btn" id="sf">💾 ذخیره فایل</button><label class="btn">📂 بارگذاری<input type="file" id="lf" accept=".json,.txt" hidden></label><span id="st"></span></div></header>
+<nav id="nav"></nav>
+<main>
+<div class="bar" id="flt">
+<select id="fy"></select><select id="fm"></select><select id="fp" title="مجموعه تنظیمات"></select><select id="fc" title="ارز گزارش"></select>
+
+
+</div>
+<section id="s0"></section><section id="s1"></section><section id="s2"></section>
+<section id="s3"><div class="card"><h3>⚙️ مدیریت و تنظیمات</h3><div class="fl" id="adm"></div></div>
+<div class="card"><h3>➕ افزودن ماه جدید</h3><div class="fl" id="nm"></div><button class="btn p" id="addm" style="margin-top:8px">ثبت ماه</button></div>
+<div class="card"><h3>📋 داده‌های ثبت‌شده</h3><div class="tw" id="dt"></div></div>
+<div class="tip">آپلود PDF مستقیم پشتیبانی نمی‌شود؛ هر ماه فایل اکسل (با همین ستون‌ها) را آپلود کنید یا ماه جدید را دستی ثبت کنید.</div></section>
+<section id="s4"></section><section id="s5"></section><section id="s6"></section><section id="s7"></section><section id="s8"></section><section id="s9"></section><section id="s10"></section><section id="s11"></section><section id="s12"></section><section id="s13"></section></main><div id="toast"></div>
+
+<script src="js/app.js"></script><script src="js/mode.js"></script><script src="js/forms.js"></script><script src="js/infographics.js"></script><script src="js/github.js" data-admin></script><script src="js/boot.js"></script>
+</body></html>
