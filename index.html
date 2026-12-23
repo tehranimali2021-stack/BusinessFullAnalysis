@@ -1,25 +1,95 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تحلیل‌گر هوشمند و جامع کسب‌وکار</title>
-<meta name="theme-color" content="#1e3a8a">
-<link rel="stylesheet" href="css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.APP_MODE="public"</script></head><body>
-<header><h1> <span id="hn">تحلیل مالی کسب‌وکار</span> <small> </small></h1><div id="hi" style="margin:4px 0;font-size:13px"></div><small id="ul"></small><div class="bar"><button class="btn" id="pf">📁 انتخاب پوشه ذخیره</button><button class="btn" id="th">🌓 خودکار</button><button class="btn" id="sf">💾 ذخیره فایل</button><label class="btn">📂 بارگذاری<input type="file" id="lf" accept=".json,.txt" hidden></label><span id="st"></span></div></header>
-<nav id="nav"></nav>
-<main>
-<div class="bar" id="flt">
-<select id="fy"></select><select id="fm"></select><select id="fp" title="مجموعه تنظیمات"></select><select id="fc" title="ارز گزارش"></select>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحلیلگر هوشمند و جامع کسب و کارها | داشبورد مدیریتی</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body data-page="public">
+  <header class="top-header">
+    <div class="brand-info">
+      <h1 id="biz-name">تحلیلگر هوشمند و جامع کسب و کارها</h1>
+      <span class="badge" id="biz-meta">در حال بارگذاری اطلاعات...</span>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="btn btn-outline">🌓 تغییر تم</button>
+    </div>
+  </header>
 
+  <nav class="dashboard-tabs">
+    <button class="tab-btn active" data-target="tab-overview">📊 داشبورد تحلیلی و نمودارها</button>
+    <button class="tab-btn" data-target="tab-ratios">⚖️ نسبت‌های مالی و پیش‌بینی</button>
+    <button class="tab-btn" data-target="tab-statements">📑 صورت‌های مالی و گزارش مدیریتی</button>
+    <button class="tab-btn" data-target="tab-okr">🎯 اکشن پلن (OKR) و چک‌لیست استراتژی</button>
+  </nav>
 
-</div>
-<section id="s0"></section><section id="s1"></section><section id="s2"></section>
-<section id="s3"><div class="card"><h3>⚙️ مدیریت و تنظیمات</h3><div class="fl" id="adm"></div></div>
-<div class="card"><h3>➕ افزودن ماه جدید</h3><div class="fl" id="nm"></div><button class="btn p" id="addm" style="margin-top:8px">ثبت ماه</button></div>
-<div class="card"><h3>📋 داده‌های ثبت‌شده</h3><div class="tw" id="dt"></div></div>
-<div class="tip">آپلود PDF مستقیم پشتیبانی نمی‌شود؛ هر ماه فایل اکسل (با همین ستون‌ها) را آپلود کنید یا ماه جدید را دستی ثبت کنید.</div></section>
-<section id="s4"></section><section id="s5"></section><section id="s6"></section><section id="s7"></section><section id="s8"></section><section id="s9"></section><section id="s10"></section><section id="s11"></section><section id="s12"></section><section id="s13"></section></main><div id="toast"></div>
+  <main class="container">
+    <!-- تب ۱: داشبورد تحلیلی و اینفوگرافیک -->
+    <section id="tab-overview" class="tab-content active">
+      <div class="kpi-grid" id="kpi-container"></div>
+      
+      <div class="charts-grid">
+        <div class="card">
+          <h3>روند درآمد، هزینه‌ها و سود خالص</h3>
+          <canvas id="mainTrendChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>ساختار هزینه‌ها و حاشیه سود (اینفوگرافیک)</h3>
+          <canvas id="structureDoughnutChart"></canvas>
+        </div>
+      </div>
 
-<script src="js/app.js"></script><script src="js/mode.js"></script><script src="js/forms.js"></script><script src="js/infographics.js"></script><script src="js/boot.js"></script>
-</body></html>
+      <div class="card">
+        <h3>تحلیل هوشمند وضعیت فعلی</h3>
+        <div id="detailed-analysis-box" class="analysis-grid"></div>
+      </div>
+    </section>
+
+    <!-- تب ۲: نسبت‌های مالی و پیش‌بینی آینده -->
+    <section id="tab-ratios" class="tab-content">
+      <div class="card">
+        <h3>نسبت‌های کلیدی مالی (Financial Ratios)</h3>
+        <div class="ratios-grid" id="ratios-container"></div>
+      </div>
+      <div class="card">
+        <h3>پیش‌بینی مالی ۳ ماه آینده (بر اساس رگرسیون خطی رشد)</h3>
+        <canvas id="forecastChart"></canvas>
+        <div id="forecast-summary" class="info-banner"></div>
+      </div>
+    </section>
+
+    <!-- تب ۳: صورت‌های مالی و گزارش مدیریتی -->
+    <section id="tab-statements" class="tab-content">
+      <div class="card">
+        <h3>صورت سود و زیان مقایسه‌ای (<span class="currency-label"></span>)</h3>
+        <div class="table-responsive">
+          <table class="financial-table" id="income-statement-table"></table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>خلاصه گزارش مدیریتی (Executive Summary)</h3>
+        <div id="executive-report" class="exec-box"></div>
+      </div>
+    </section>
+
+    <!-- تب ۴: اکشن پلن (OKR) و چک‌لیست استراتژی -->
+    <section id="tab-okr" class="tab-content">
+      <div class="two-col">
+        <div class="card">
+          <h3>🎯 اکشن پلن (OKR) - مسیر دستیابی به اهداف</h3>
+          <div id="okr-list" class="okr-container"></div>
+        </div>
+        <div class="card">
+          <h3>✅ چک‌لیست اجرایی استراتژی</h3>
+          <ul id="strategy-list" class="checklist-view"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
