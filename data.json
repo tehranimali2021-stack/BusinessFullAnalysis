@@ -1,0 +1,42 @@
+{
+  "businessInfo": {
+    "name": "شرکت توسعه فناوری پیشرو",
+    "industry": "فناوری اطلاعات و نرم‌افزار",
+    "type": "B2B / SaaS",
+    "currency": "میلیون تومان"
+  },
+  "customFields": [
+    { "id": "revenue", "label": "درآمد عملیاتی", "type": "income" },
+    { "id": "cogs", "label": "بهای تمام شده", "type": "expense" },
+    { "id": "opex", "label": "هزینه‌های اداری و فروش", "type": "expense" },
+    { "id": "assets", "label": "دارایی‌های جاری", "type": "balance" },
+    { "id": "liabilities", "label": "بدهی‌های جاری", "type": "balance" }
+  ],
+  "monthlyData": [
+    {
+      "month": "فروردین ۱۴۰۴",
+      "values": { "revenue": 1200, "cogs": 450, "opex": 300, "assets": 2500, "liabilities": 900 }
+    },
+    {
+      "month": "اردیبهشت ۱۴۰۴",
+      "values": { "revenue": 1450, "cogs": 500, "opex": 320, "assets": 2800, "liabilities": 850 }
+    },
+    {
+      "month": "خرداد ۱۴۰۴",
+      "values": { "revenue": 1680, "cogs": 540, "opex": 350, "assets": 3100, "liabilities": 800 }
+    }
+  ],
+  "performance": [
+    { "entity": "واحد فروش سازمانی", "role": "تیم فروش", "score": 92, "revenue": 950, "status": "عالی" },
+    { "entity": "مشتری کلیدی: هلدینگ آلفا", "role": "مشتری VIP", "score": 88, "revenue": 420, "status": "پایدار" }
+  ],
+  "okr": [
+    { "objective": "افزایش حاشیه سود خالص به بالای ۳۵٪", "keyResult": "کاهش ۱۵٪ هزینه‌های سربار عملیاتی تا پایان فصل", "progress": 75 },
+    { "objective": "توسعه سهم بازار در بخش B2B", "keyResult": "جذب ۱۰ مشتری سازمانی جدید با قرارداد سالانه", "progress": 60 }
+  ],
+  "strategyChecklist": [
+    { "task": "بازنگری قراردادهای تامین‌کنندگان اصلی", "done": true },
+    { "task": "راه‌اندازی سیستم اتوماسیون وصول مطالبات", "done": true },
+    { "task": "تدوین بودجه عملیاتی نیمه دوم سال", "done": false }
+  ]
+}
