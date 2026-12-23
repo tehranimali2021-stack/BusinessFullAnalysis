@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت و انتشار گیت‌هاب | تحلیلگر کسب‌وکار</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body data-page="admin">
+  <header class="top-header admin-header">
+    <div class="brand-info">
+      <h1>⚙️ پنل مدیریت جامع (Admin)</h1>
+      <span class="badge warning">محیط ویرایش و انتشار</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-live-preview" class="btn btn-info">👁️ پیش‌نمایش زنده داشبورد</button>
+      <button id="theme-toggle" class="btn btn-outline">🌓 تغییر تم</button>
+    </div>
+  </header>
+
+  <nav class="dashboard-tabs">
+    <button class="tab-btn active" data-target="admin-tab-manage">🏢 مدیریت و افزودن داده‌ها</button>
+    <button class="tab-btn" data-target="admin-tab-performance">👥 گزارش عملکرد افراد و مشتریان</button>
+    <button class="tab-btn" data-target="admin-tab-sync">🚀 انتشار در گیت‌هاب و ارسال/دریافت</button>
+  </nav>
+
+  <main class="container">
+    <!-- تب ۱ مدیریت: اطلاعات کسب و کار، تعریف فهرست فرم و افزودن داده -->
+    <section id="admin-tab-manage" class="tab-content active">
+      <div class="two-col">
+        <!-- اطلاعات کسب و کار -->
+        <div class="card">
+          <h3>اطلاعات هویتی و صنعت کسب‌وکار</h3>
+          <div class="form-group">
+            <label>نام کسب‌وکار / سازمان:</label>
+            <input type="text" id="inp-biz-name" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>صنعت و حوزه فعالیت:</label>
+            <input type="text" id="inp-biz-industry" class="form-control" placeholder="مثلاً: تجارت الکترونیک، تولیدی...">
+          </div>
+          <div class="form-group">
+            <label>نوع مدل کسب‌وکار:</label>
+            <select id="inp-biz-type" class="form-control">
+              <option value="B2B">B2B (تجارت با کسب‌وکارها)</option>
+              <option value="B2C">B2C (فروش به مصرف‌کننده)</option>
+              <option value="SaaS">SaaS (نرم‌افزار ابری)</option>
+              <option value="تولیدی و بازرگانی">تولیدی و بازرگانی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>واحد پولی گزارش‌ها:</label>
+            <input type="text" id="inp-biz-currency" class="form-control" value="میلیون تومان">
+          </div>
+          <button id="btn-save-biz" class="btn btn-primary">ذخیره اطلاعات پایه</button>
+        </div>
+
+        <!-- مدیریت فیلدهای فرم ورود داده (اضافه و کم کردن) -->
+        <div class="card">
+          <h3>سفارشی‌سازی فیلدهای فرم ورود اطلاعات</h3>
+          <p class="hint">فیلدهای مالی مورد نیاز خود را اضافه یا حذف کنید تا در فرم ورود داده نمایش داده شوند.</p>
+          <div class="inline-form">
+            <input type="text" id="new-field-label" class="form-control" placeholder="عنوان فیلد (مثلاً: هزینه بازاریابی)">
+            <select id="new-field-type" class="form-control">
+              <option value="income">درآمد (+)</option>
+              <option value="expense">هزینه (-)</option>
+              <option value="balance">ترازنامه‌ای (دارایی/بدهی)</option>
+            </select>
+            <button id="btn-add-field" class="btn btn-success">➕ افزودن فیلد</button>
+          </div>
+          <ul id="custom-fields-list" class="manage-list"></ul>
+        </div>
+      </div>
+
+      <!-- بخش افزودن داده‌ها به صورت فرم ورودی داینامیک -->
+      <div class="card">
+        <h3>➕ افزودن داده‌های ماهانه (فرم ورود اطلاعات)</h3>
+        <div class="form-group" style="max-width: 300px;">
+          <label>عنوان ماه / دوره مالی:</label>
+          <input type="text" id="inp-month-name" class="form-control" placeholder="مثلاً: تیر ۱۴۰۴">
+        </div>
+        <div id="dynamic-data-inputs" class="dynamic-grid"></div>
+        <button id="btn-submit-month" class="btn btn-primary">ثبت دوره مالی در حافظه موقت</button>
+
+        <h4 style="margin-top: 2rem;">📋 دوره‌های ثبت‌شده (قابل ویرایش و حذف)</h4>
+        <div class="table-responsive">
+          <table class="financial-table" id="admin-months-table"></table>
+        </div>
+      </div>
+
+      <!-- مدیریت اکشن پلن (OKR) و چک‌لیست استراتژی -->
+      <div class="two-col">
+        <div class="card">
+          <h3>🎯 مدیریت اکشن پلن (OKR)</h3>
+          <div class="form-group">
+            <input type="text" id="okr-obj" class="form-control" placeholder="هدف کلان (Objective)">
+          </div>
+          <div class="form-group">
+            <input type="text" id="okr-kr" class="form-control" placeholder="نتیجه کلیدی (Key Result)">
+          </div>
+          <div class="form-group">
+            <label>درصد پیشرفت: <span id="okr-prog-val">50</span>%</label>
+            <input type="range" id="okr-prog" min="0" max="100" value="50" class="form-control">
+          </div>
+          <button id="btn-add-okr" class="btn btn-success">افزودن به OKR</button>
+          <div id="admin-okr-list" class="manage-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>✅ مدیریت چک‌لیست استراتژی</h3>
+          <div class="inline-form">
+            <input type="text" id="strat-task" class="form-control" placeholder="اقدام استراتژیک جدید...">
+            <button id="btn-add-strat" class="btn btn-success">افزودن</button>
+          </div>
+          <ul id="admin-strat-list" class="manage-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۲ مدیریت: گزارش عملکرد افراد و مشتریان -->
+    <section id="admin-tab-performance" class="tab-content">
+      <div class="card">
+        <h3>👥 ثبت و ارزیابی عملکرد کارکنان، تیم‌ها و مشتریان</h3>
+        <div class="dynamic-grid">
+          
+          <select id="perf-role" class="form-control">
+            <option value="کارمند / تیم داخلی">کارمند / تیم داخلی</option>
+            <option value="مشتری کلیدی">مشتری کلیدی</option>
+            <option value="تامین‌کننده">تامین‌کننده</option>
+          </select>
+          <input type="number" id="perf-score" class="form-control" placeholder="امتیاز عملکرد (از ۱۰۰)">
+          <input type="number" id="perf-rev" class="form-control" placeholder="آورده مالی / فروش">
+        </div>
+        <button id="btn-add-perf" class="btn btn-primary">ثبت رکورد عملکرد</button>
+
+        <div class="table-responsive" style="margin-top: 1.5rem;">
+          <table class="financial-table" id="performance-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۳ مدیریت: اتصال به گیت‌هاب و ارسال/دریافت -->
+    <section id="admin-tab-sync" class="tab-content">
+      <div class="two-col">
+        <div class="card">
+          <h3>🚀 انتشار مستقیم تغییرات روی GitHub</h3>
+          <p class="hint">برای ذخیره دائمی تغییرات روی سایت گیت‌هاب، مشخصات مخزن و Personal Access Token خود را وارد کنید.</p>
+          <div class="form-group">
+            <label>نام کاربری گیت‌هاب (Username):</label>
+            <input type="text" id="gh-owner" class="form-control" placeholder="مثال: ali-rezaei">
+          </div>
+          <div class="form-group">
+            <label>نام مخزن (Repository):</label>
+            <input type="text" id="gh-repo" class="form-control" placeholder="مثال: business-analyzer">
+          </div>
+          <div class="form-group">
+            <label>مسیر فایل داده در مخزن:</label>
+            <input type="text" id="gh-path" class="form-control" value="data.json">
+          </div>
+          <div class="form-group">
+            <label>توکن دسترسی گیت‌هاب (GitHub PAT - دسترسی repo):</label>
+            <input type="password" id="gh-token" class="form-control" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+          </div>
+          <button id="btn-push-github" class="btn btn-primary">☁️ انتشار و آپدیت زنده در گیت‌هاب</button>
+          <div id="github-status" class="status-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>📂 ارسال و دریافت فایل پشتیبان (JSON)</h3>
+          <p class="hint">می‌توانید از کل اطلاعات خروجی JSON بگیرید یا فایل پشتیبان قبلی را بارگذاری کنید.</p>
+          <button id="btn-export-json" class="btn btn-outline">💾 دانلود فایل data.json</button>
+          <hr style="margin: 1.5rem 0; border-color: var(--border);">
+          <label>بارگذاری فایل پشتیبان JSON:</label>
+          <input type="file" id="inp-import-json" accept=".json" class="form-control">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- مودال پیش‌نمایش زنده (Live Preview) -->
+  <div id="preview-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>👁️ پیش‌نمایش زنده نسخه نهایی کاربران (قبل از انتشار)</h3>
+        <button id="close-preview" class="btn btn-danger">✖ بستن پیش‌نمایش</button>
+      </div>
+      <iframe id="preview-frame" src="index.html?preview=1"></iframe>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
