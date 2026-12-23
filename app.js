@@ -387,45 +387,93 @@ function renderAdminMonths() {
   table.textContent = '';
   const thead = document.createElement('thead');
   const hRow = document.createElement('tr');
-  const thMonth = document.createElement('th'); thMonth.textContent = 'ماه';
+  const thMonth = document.createElement('th');
+  thMonth.textContent = 'ماه';
   hRow.appendChild(thMonth);
 
   appData.customFields.forEach(function (f) {
-    const th = document.createElement('th'); th.textContent = f.label;
+    const th = document.createElement('th');
+    th.textContent = f.label;
     hRow.appendChild(th);
   });
-  const thAct = document.createElement('th'); thAct.textContent = 'عملیات';
+
+  const thAct = document.createElement('th');
+  thAct.textContent = 'عملیات';
   hRow.appendChild(thAct);
   thead.appendChild(hRow);
 
   const tbody = document.createElement('tbody');
   appData.monthlyData.forEach(function (m, idx) {
     const tr = document.createElement('tr');
-    const tdM = document.createElement('td'); tdM.style.fontWeight = 'bold'; tdM.textContent = m.month;
+
+    // ویرایش نام ماه
+    const tdM = document.createElement('td');
+    const inpMonth = document.createElement('input');
+    inpMonth.type = 'text';
+    inpMonth.className = 'form-control';
+    inpMonth.style.minWidth = '110px';
+    inpMonth.style.fontWeight = 'bold';
+    inpMonth.value = m.month;
+    tdM.appendChild(inpMonth);
     tr.appendChild(tdM);
 
+    // کادرهای ورودی قابل ویرایش برای تک‌تک فیلدهای مالی آن ماه
+    const rowInputs = {};
     appData.customFields.forEach(function (f) {
       const td = document.createElement('td');
-      td.textContent = (m.values[f.id] || 0).toLocaleString();
+      const inpVal = document.createElement('input');
+      inpVal.type = 'number';
+      inpVal.className = 'form-control';
+      inpVal.style.minWidth = '95px';
+      inpVal.value = m.values[f.id] || 0;
+      rowInputs[f.id] = inpVal;
+      td.appendChild(inpVal);
       tr.appendChild(td);
     });
 
+    // دکمه‌های ذخیره تغییرات و حذف ردیف
     const tdBtn = document.createElement('td');
-    const btn = document.createElement('button');
-    btn.className = 'btn btn-danger';
-    btn.style.padding = '0.3rem 0.7rem';
-    btn.textContent = 'حذف';
-    btn.onclick = function () {
-      appData.monthlyData.splice(idx, 1);
+    tdBtn.style.whiteSpace = 'nowrap';
+
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'btn btn-success';
+    saveBtn.style.padding = '0.3rem 0.7rem';
+    saveBtn.style.marginLeft = '0.4rem';
+    saveBtn.textContent = '💾 ذخیره';
+    saveBtn.onclick = function () {
+      const newMonthName = inpMonth.value.trim();
+      if (!newMonthName) return alert('نام ماه نمی‌تواند خالی باشد.');
+      appData.monthlyData[idx].month = newMonthName;
+      appData.customFields.forEach(function (f) {
+        appData.monthlyData[idx].values[f.id] = Number(rowInputs[f.id].value) || 0;
+      });
       saveDraft();
-      renderAdminMonths();
+      saveBtn.textContent = '✅ ثبت شد';
+      setTimeout(function () {
+        saveBtn.textContent = '💾 ذخیره';
+      }, 1500);
     };
-    tdBtn.appendChild(btn);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn btn-danger';
+    delBtn.style.padding = '0.3rem 0.7rem';
+    delBtn.textContent = 'حذف';
+    delBtn.onclick = function () {
+      if (confirm('آیا از حذف دوره «' + m.month + '» مطمئن هستید؟')) {
+        appData.monthlyData.splice(idx, 1);
+        saveDraft();
+        renderAdminMonths();
+      }
+    };
+
+    tdBtn.append(saveBtn, delBtn);
     tr.appendChild(tdBtn);
     tbody.appendChild(tr);
   });
+
   table.append(thead, tbody);
 }
+
 function renderAdminOKRAndStrategy() {
   const progSlider = document.getElementById('okr-prog');
   progSlider.oninput = function () {
